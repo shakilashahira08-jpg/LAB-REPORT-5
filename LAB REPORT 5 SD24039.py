@@ -9,9 +9,8 @@ Section    : 02G
 Run locally:  streamlit run SD24039_Lab5.py
 """
 
-# ---------------------------------------------------------------------------
 # Step 1: Page configuration (title and layout). Must be the first Streamlit call.
-# ---------------------------------------------------------------------------
+
 import streamlit as st
 
 st.set_page_config(
@@ -20,9 +19,9 @@ st.set_page_config(
     layout="wide",
 )
 
-# ---------------------------------------------------------------------------
+
 # Step 2: Import the required libraries
-# ---------------------------------------------------------------------------
+
 import time
 
 import pandas as pd
@@ -31,17 +30,17 @@ import torch.nn.functional as F
 from PIL import Image
 from torchvision import models
 
-# ---------------------------------------------------------------------------
+
 # Step 3: Force CPU-only execution
-# ---------------------------------------------------------------------------
+
 DEVICE = torch.device("cpu")
 
 
-# ---------------------------------------------------------------------------
+
 # Step 4 + 5: Load pre-trained ResNet18, set eval mode, and get the
 # preprocessing transforms that belong to those pre-trained weights.
 # st.cache_resource makes sure the model is loaded only once per session.
-# ---------------------------------------------------------------------------
+
 @st.cache_resource(show_spinner="Loading ResNet18 pre-trained weights...")
 def load_model():
     weights = models.ResNet18_Weights.IMAGENET1K_V1
@@ -56,9 +55,9 @@ def load_model():
 model, preprocess, class_names = load_model()
 
 
-# ---------------------------------------------------------------------------
+
 # Helper: inference (Step 7 and Step 8)
-# ---------------------------------------------------------------------------
+
 def classify(image: Image.Image, top_k: int = 5):
     """Return (top-k dataframe, input tensor, inference time in seconds)."""
     input_tensor = preprocess(image)              # shape: [3, 224, 224]
@@ -82,9 +81,8 @@ def classify(image: Image.Image, top_k: int = 5):
     return df, input_tensor, elapsed
 
 
-# ---------------------------------------------------------------------------
 # Step 6: User interface
-# ---------------------------------------------------------------------------
+
 st.title("🖼️ Image Classification with ResNet18 (CPU)")
 st.caption(
     "BSD3513 Lab Report 5 - Computer Vision | Nur Shakila Shahira binti Shamsuri (SD24039) | Section 02G"
